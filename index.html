@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HallBite — Your Mess, Your Voice, Your Choice.">
+  <title>HallBite | SNVH IIT Kharagpur</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-page="home"><span class="brand-mark">H</span><span>Hall<span class="brand-blue">Bite</span><small>SNVH · IIT KHARAGPUR</small></span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-link active" data-page="home">Home</button>
+    <button class="nav-link" data-page="menu">Mess Menu</button>
+    <button class="nav-link" data-page="ratings">Food-O-Meter</button>
+    <button class="nav-link" data-page="community">Community</button>
+  </nav>
+  <button class="admin-nav" id="adminNav">Admin Portal <span>↗</span></button>
+</header>
+
+<main>
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SISTER NIVEDITA HALL OF RESIDENCE</p>
+        <h1>Your Mess,<br>Your Voice,<br><em>Your Choice.</em></h1>
+        <p class="hero-sub">A better mess experience starts here. Discover meals, rate your favourites and help make every plate better.</p>
+        <div class="hero-actions"><button class="btn primary" data-page="menu">Explore the menu <span>→</span></button><button class="btn light" data-page="community">Share feedback</button></div>
+        <div class="hero-note"><span class="live-dot"></span> Your SNVH mess companion</div>
+      </div>
+      <div class="hero-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="food-plate"><span>🍱</span></div><div class="float-card float-top">🥗 Fresh picks</div><div class="float-card float-bottom">⭐ Your voice matters</div></div>
+    </div>
+    <section class="section home-section">
+      <div class="section-head"><div><p class="eyebrow">A LITTLE BIT OF EVERYTHING</p><h2>Your mess, at a glance.</h2></div><span class="date-pill" id="todayLabel"></span></div>
+      <div class="home-grid">
+        <article class="feature-card special-card"><div class="feature-icon">✨</div><p class="card-kicker">TODAY'S HIGHLIGHT</p><h3 id="homeSpecial">Check today's menu</h3><p id="homeSpecialDesc">Discover what's being served in the mess.</p><button class="text-btn" data-page="menu">See today's meals →</button></article>
+        <article class="feature-card"><div class="feature-icon blue-icon">⭐</div><p class="card-kicker">FOOD-O-METER</p><h3 id="homeRating">Be the first to rate</h3><p>Help the community discover popular dishes.</p><button class="text-btn" data-page="ratings">Rate a dish →</button></article>
+        <article class="feature-card"><div class="feature-icon peach-icon">🗳️</div><p class="card-kicker">COMMUNITY POLL</p><h3 id="homePoll">Your vote counts</h3><p>Take part in the latest mess poll.</p><button class="text-btn" data-page="community">Visit community →</button></article>
+      </div>
+    </section>
+    <section class="section quote-strip"><span class="quote-mark">“</span><div><h2>Good food. Honest feedback. Better mess days.</h2><p>HallBite — Your Mess, Your Voice, Your Choice.</p></div></section>
+  </section>
+
+  <section class="page inner-page" id="menu">
+    <div class="page-intro"><p class="eyebrow">EXPLORE YOUR MEALS</p><h1>What's cooking?</h1><p>Find your favourites across the weekly SNVH menu.</p></div>
+    <div class="content-wrap">
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="menuSearch" type="search" placeholder="Search dishes, e.g. pasta..." aria-label="Search dishes"></label>
+        <select id="dayFilter" aria-label="Filter by day"><option value="all">All days</option></select>
+        <select id="mealFilter" aria-label="Filter by meal"><option value="all">All meals</option><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select>
+        <select id="typeFilter" aria-label="Filter by food type"><option value="all">All food types</option><option>Vegetarian</option><option>Non-Vegetarian</option><option>Special</option><option>Dessert</option></select>
+      </div>
+      <div class="section-head menu-head"><div><h2 id="menuResultTitle">Weekly menu</h2><p class="muted" id="menuCount"></p></div><span class="soft-label">Sample data · editable by admin</span></div>
+      <div id="menuResults" class="dish-grid"></div>
+      <div id="menuEmpty" class="empty-state hidden"><span>🍽️</span><h3>No dishes found</h3><p>Try another search term or clear your filters.</p><button class="btn light" id="clearFilters">Clear filters</button></div>
+    </div>
+  </section>
+
+  <section class="page inner-page" id="ratings">
+    <div class="page-intro"><p class="eyebrow">YOUR OPINION MATTERS</p><h1>Food-O-Meter <span>★</span></h1><p>Give dishes a rating and help everyone find the mess favourites.</p></div>
+    <div class="content-wrap">
+      <div class="rating-summary"><div><p class="card-kicker">COMMUNITY AVERAGE</p><strong id="overallRating">—</strong><p id="ratingCount" class="muted">No ratings yet</p></div><div class="summary-divider"></div><div><p class="card-kicker">TOP-RATED DISH</p><h3 id="topDish">Waiting for ratings</h3><p class="muted">Based on submitted student ratings</p></div></div>
+      <div class="section-head"><div><h2>Rate a dish</h2><p class="muted">Choose a dish and submit your 1–5 star rating.</p></div></div>
+      <div id="ratingList" class="rating-list"></div>
+    </div>
+  </section>
+
+  <section class="page inner-page" id="community">
+    <div class="page-intro"><p class="eyebrow">LET YOUR VOICE BE HEARD</p><h1>Community & feedback</h1><p>Vote for what you'd love to eat and send suggestions to the mess team.</p></div>
+    <div class="content-wrap community-grid">
+      <section class="panel"><div class="panel-head"><div><p class="eyebrow">THE GREAT MESS POLL</p><h2 id="pollQuestion">Loading poll...</h2></div><span class="live-label">● LIVE POLL</span></div><p class="muted" id="pollDescription"></p><form id="pollForm"><div id="pollOptions" class="poll-options"></div><button class="btn primary" type="submit" id="voteBtn">Submit vote →</button></form><div id="pollResults" class="poll-results hidden"></div><p class="fine-print" id="pollNote">You can vote once per browser for each poll.</p></section>
+      <section class="panel"><p class="eyebrow">ANONYMOUS FEEDBACK CORNER</p><h2>Tell us what's on your mind.</h2><p class="muted">Your feedback helps improve food quality, variety and the overall mess experience.</p>
+        <form id="feedbackForm" class="stack-form"><label>Feedback category<select id="feedbackCategory" required><option value="">Choose a category</option><option>Food quality</option><option>Variety</option><option>Hygiene</option><option>Service</option><option>Suggestion</option></select></label><label>Your feedback<textarea id="feedbackMessage" rows="4" maxlength="600" placeholder="Share your suggestion or concern..." required></textarea></label><button class="btn primary" type="submit">Send anonymous feedback →</button><p class="form-message" id="feedbackMessageStatus" aria-live="polite"></p></form>
+      </section>
+    </div>
+    <section class="content-wrap feedback-board-wrap"><div class="section-head"><div><p class="eyebrow">COMMUNITY VOICES</p><h2>Feedback board</h2></div><span class="soft-label">Anonymous submissions</span></div><div id="feedbackBoard" class="feedback-board"></div></section>
+  </section>
+
+  <section class="page inner-page" id="admin">
+    <div class="page-intro admin-intro"><p class="eyebrow">SNVH MESS MANAGEMENT</p><h1>Admin dashboard</h1><p>Manage the menu, listen to feedback and understand student preferences.</p></div>
+    <div class="content-wrap">
+      <div id="adminLogin" class="login-card"><div class="login-icon">🔐</div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Administrator sign in</h2><p class="muted">Enter the demo admin PIN to open the management dashboard.</p><form id="loginForm" class="login-form"><input id="adminPin" type="password" inputmode="numeric" placeholder="Enter admin PIN" aria-label="Admin PIN" required><button class="btn primary" type="submit">Sign in →</button></form><p class="form-message" id="loginMessage" aria-live="polite"></p><p class="fine-print">Demo PIN: <strong>2468</strong>. Change ADMIN_PIN in js/app.js before sharing publicly.</p></div>
+      <div id="adminWorkspace" class="hidden">
+        <div class="admin-toolbar"><div><p class="eyebrow">OVERVIEW</p><h2>Mess at a glance</h2></div><button class="btn light small-btn" id="adminLogout">Log out</button></div>
+        <div class="stats-grid"><article class="stat-card"><span>Total dishes</span><strong id="statDishes">0</strong><small>Across the weekly menu</small></article><article class="stat-card"><span>Average rating</span><strong id="statRating">—</strong><small>Community dish ratings</small></article><article class="stat-card"><span>Feedback received</span><strong id="statFeedback">0</strong><small id="statFeedbackSub">0 pending · 0 resolved</small></article><article class="stat-card"><span>Poll participation</span><strong id="statVotes">0</strong><small>Votes on current poll</small></article></div>
+        <div class="admin-columns">
+          <section class="panel"><p class="eyebrow">MENU MANAGEMENT</p><h2 id="dishFormTitle">Add a dish</h2><form id="dishForm" class="stack-form"><input type="hidden" id="dishId"><label>Dish name<input id="dishName" type="text" placeholder="e.g. Vegetable pulao" required maxlength="80"></label><div class="form-row"><label>Day<select id="dishDay" required></select></label><label>Meal<select id="dishMeal" required><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label></div><div class="form-row"><label>Food type<select id="dishType"><option>Vegetarian</option><option>Non-Vegetarian</option><option>Special</option><option>Dessert</option></select></label><label>Highlight<select id="dishHighlight"><option value="no">Regular</option><option value="yes">Today's highlight</option></select></label></div><label>Description<input id="dishDescription" type="text" maxlength="120" placeholder="Short description"></label><button class="btn primary" type="submit" id="saveDishBtn">Add dish</button><button class="btn text-only hidden" type="button" id="cancelEdit">Cancel editing</button></form></section>
+          <section class="panel"><p class="eyebrow">POLL MANAGEMENT</p><h2>Create or update poll</h2><form id="adminPollForm" class="stack-form"><label>Poll question<input id="adminPollQuestion" type="text" maxlength="140" required></label><label>Description<input id="adminPollDescription" type="text" maxlength="180"></label><label>Options <span class="muted">(separate with commas)</span><textarea id="adminPollOptions" rows="3" required placeholder="Masala dosa, Chole bhature, Veg noodles"></textarea></label><button class="btn primary" type="submit">Publish poll →</button></form></section>
+        </div>
+        <section class="panel admin-table-panel"><div class="section-head"><div><p class="eyebrow">CURRENT MENU</p><h2>Manage dishes</h2></div><span class="soft-label" id="adminDishCount"></span></div><div class="table-scroll"><table><thead><tr><th>Dish</th><th>Day / meal</th><th>Type</th><th>Actions</th></tr></thead><tbody id="adminDishTable"></tbody></table></div></section>
+        <section class="panel admin-table-panel"><div class="section-head"><div><p class="eyebrow">STUDENT VOICES</p><h2>Manage feedback</h2></div></div><div id="adminFeedbackList" class="admin-feedback-list"></div></section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p><strong>HallBite</strong> — Your Mess, Your Voice, Your Choice.</p><p>Made with ❤️ for SNVH, IIT Kharagpur</p><p class="footer-small">Student project · Demonstration data is stored in this browser.</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
